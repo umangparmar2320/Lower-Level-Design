@@ -1,5 +1,6 @@
 public class DoubleCheckLazy {
-    private static volatile DoubleCheckLazy instance; 
+
+    private DoubleCheckLazy() {}
 
     private static  class Holder{
         private static final DoubleCheckLazy Instance = new DoubleCheckLazy(); 
