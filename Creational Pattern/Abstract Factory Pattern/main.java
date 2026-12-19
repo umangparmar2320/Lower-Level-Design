@@ -81,18 +81,28 @@ class UsaFactory implements Factory{
     }
 }
 
-class Main{
-    public static void main(String[] args){
-        Factory indiaFactory = new IndiaFactory();
-        PaymentGateway indiaPayment = indiaFactory.CreatePaymentGatway("razorpay");
-        Invoice indiaInvoice = indiaFactory.CreateInvoice();
-        indiaPayment.processPayment(1000);
-        indiaInvoice.genarateInvoice();
+class CheckOutFactory{
+    private PaymentGateway pg;
+    private Invoice invoice;
 
-        Factory usaFactory = new UsaFactory();
-        PaymentGateway usaPayment = usaFactory.CreatePaymentGatway("stripe");
-        Invoice usaInvoice = usaFactory.CreateInvoice();
-        usaPayment.processPayment(1000);
-        usaInvoice.genarateInvoice();
+    CheckOutFactory(Factory factory, String gatewayType){
+        this.pg = factory.CreatePaymentGatway(gatewayType);
+        this.invoice = factory.CreateInvoice();
+    }
+
+    void completeOrder(double amount){
+        pg.processPayment(amount);
+        invoice.genarateInvoice();
     }
 }
+
+class main{
+    public static void main(String[] args){
+        CheckOutFactory indiaOrder = new CheckOutFactory(new IndiaFactory(), "razorpay");
+        indiaOrder.completeOrder(1500.50);
+
+        CheckOutFactory usaOrder = new CheckOutFactory(new UsaFactory(), "stripe");
+        usaOrder.completeOrder(2500.75);
+    }
+}
+
