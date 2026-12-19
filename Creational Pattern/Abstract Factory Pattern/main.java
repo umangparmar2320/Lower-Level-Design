@@ -81,7 +81,7 @@ class UsaFactory implements Factory{
     }
 }
 
-public class main{
+class Main{
     public static void main(String[] args){
         Factory indiaFactory = new IndiaFactory();
         PaymentGateway indiaPayment = indiaFactory.CreatePaymentGatway("razorpay");
