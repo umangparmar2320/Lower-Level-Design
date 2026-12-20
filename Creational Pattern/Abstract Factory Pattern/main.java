@@ -96,7 +96,7 @@ class CheckOutFactory{
     }
 }
 
-class main{
+class Main{
     public static void main(String[] args){
         CheckOutFactory indiaOrder = new CheckOutFactory(new IndiaFactory(), "razorpay");
         indiaOrder.completeOrder(1500.50);
