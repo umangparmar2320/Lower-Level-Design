@@ -20,6 +20,18 @@ class BurgerMeal{
         
     }
 
+    public String getBunType() {
+        return bunType;
+    }
+
+    public String getPatty() {
+        return patty;
+    }
+
+    public String getDrink() {
+        return drink;
+    }
+
     public static class BurgerBuilder{
         // Required
         private final String bunType;
