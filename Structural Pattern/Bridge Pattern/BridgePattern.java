@@ -1,5 +1,3 @@
-import java.util.*;
-
 // ======== Implementor Interface =========
 interface VideoQuality {
     void load(String title);
